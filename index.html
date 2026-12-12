@@ -1041,21 +1041,21 @@
     }
   
     /* v2.1：第一幕祝福卡片缩小 */
-    #wish-tags { gap: 11px !important; }
-    #wish-tags .wish-tag, .nl-flyer { font-size: 17px; padding: 8px 18px 8px 14px; border-radius: 11px; gap: 8px; }
-    #wish-tags .wish-tag::before, .nl-flyer::before { width: 7px; height: 7px; }
-    @media (max-width: 380px) { #wish-tags .wish-tag, .nl-flyer { font-size: 15.5px; padding: 7px 16px 7px 12px; } }
+    #wish-tags { gap: 9px !important; }
+    #wish-tags .wish-tag, .nl-flyer { font-size: 14px; padding: 6px 14px 6px 11px; border-radius: 9px; gap: 7px; }
+    #wish-tags .wish-tag::before, .nl-flyer::before { width: 6px; height: 6px; border-width: 1.5px; }
+    @media (max-width: 380px) { #wish-tags .wish-tag, .nl-flyer { font-size: 13.5px; padding: 6px 13px 6px 10px; } }
     /* v2.1：祝福卡片缩小（用户反馈：太大） */
-    #cinematic-blessing { padding: 7px 12px !important; max-width: min(260px, 64vw) !important; }
+    #cinematic-blessing { padding: 5px 10px !important; max-width: min(220px, 56vw) !important; }
     #cinematic-blessing .blessing-line { display: none; }
-    #cinematic-to { font-size: 9.5px !important; margin-bottom: 2px !important; }
-    #cinematic-msg { font-size: 14px !important; line-height: 1.4 !important; }
+    #cinematic-to { font-size: 9px !important; margin-bottom: 2px !important; }
+    #cinematic-msg { font-size: 12.5px !important; line-height: 1.35 !important; }
     #cinematic-dots { margin-top: 4px !important; }
     #cinematic-dots i { width: 4px; height: 4px; }
     #cinematic-from { display: none !important; }
     @media (max-width: 767px) {
-      #cinematic-blessing { left: 14px !important; right: auto !important; max-width: 56vw !important; bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important; }
-      #cinematic-msg { font-size: 13.5px !important; }
+      #cinematic-blessing { left: 14px !important; right: auto !important; max-width: 48vw !important; bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important; }
+      #cinematic-msg { font-size: 12px !important; }
     }
 </style>
 </head>
@@ -5404,7 +5404,7 @@
           }
           return out;
         }
-        var TAG_W = 1.05, TAG_H = TAG_W * 0.5;
+        var TAG_W = 0.8, TAG_H = TAG_W * 0.5;
         function tagMul() { return Math.sqrt(portraitMul); }
         function hangTagAt(text, idx, anchor, instant) {
           var mat = new THREE.SpriteMaterial({ map: makeTagTexture(text), color: 0xb8b8b8, transparent: true, depthWrite: false, depthTest: false });
