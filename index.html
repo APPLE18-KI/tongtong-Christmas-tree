@@ -80,6 +80,7 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #0c1426 0%, #03060f 100%);
       touch-action: none;
@@ -259,7 +260,8 @@
 
     .nl-wave-bar {
       width: 2.5px;
-      height: 4px;
+      height: 14px;
+      transform: scaleY(.29);
       border-radius: 99px;
       background: rgba(255,255,255,0.55);
       transition: background-color 0.25s ease;
@@ -276,9 +278,9 @@
     .is-playing .nl-wave-bar:nth-child(4) { animation-delay: 0.15s; }
 
     @keyframes nl-eq {
-      0%, 100% { height: 4px; }
-      45%      { height: 14px; }
-      75%      { height: 7px; }
+      0%, 100% { transform: scaleY(.29); }
+      45%      { transform: scaleY(1); }
+      75%      { transform: scaleY(.5); }
     }
 
     /* 左下角电影级诗意祝福语展示（已合并 v2/v2.1 紧凑尺寸，点击可打开贺卡） */
@@ -396,6 +398,7 @@
 
     #panel-body {
       max-height: calc(100vh - 145px);
+      max-height: calc(100dvh - 145px);
       overflow-y: auto;
       padding: 14px 18px 18px;
       border-top: 1px solid rgba(255,255,255,0.09);
@@ -906,12 +909,12 @@
     .nl-toast.is-leaving { animation: nl-toast-out 0.24s var(--nl-ease) forwards; }
 
     @keyframes nl-toast-in {
-      from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.92); filter: blur(4px); }
-      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+      from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.92); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes nl-toast-out {
-      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
-      to   { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.95); filter: blur(2px); }
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to   { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.95); }
     }
 
     /* 禅意纯享模式 */
@@ -1844,8 +1847,59 @@
     @media (prefers-reduced-motion: reduce) {
       .g3-float, .g3-floor-shadow, .g3-sheen, .g3-tag { animation: none !important; }
     }
+
+    /* ===== v2.9 平安夜信封：象牙白信纸 + 淡金细框 + 红色火漆（只改外观） ===== */
+    #letter-env .env-body {
+      background: linear-gradient(168deg, #fffdf8 0%, #fbf5ea 50%, #efe4cf 100%);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      border: 1px solid rgba(207,172,108,.85);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.65), inset 0 0 0 3px rgba(214,182,120,.32), 0 10px 22px -10px rgba(0,0,0,.7), 0 2px 5px rgba(0,0,0,.22), 0 0 20px rgba(255,238,206,.20);
+      animation: none !important; }
+    #letter-env .env-body::before {
+      background: linear-gradient(180deg, #fffefb 0%, #f7efe0 70%, #ecdfc6 100%);
+      border-bottom: 0; filter: none; }
+    #letter-env .env-body::after { background: linear-gradient(0deg, rgba(222,200,158,.55), rgba(246,236,216,0)); }
+    #letter-env .env-seal {
+      background: radial-gradient(circle at 32% 28%, #e45a68, #a3182c 55%, #5e0a16);
+      box-shadow: 0 2px 4px rgba(80,10,20,.45), inset 0 1px 1px rgba(255,220,210,.5), inset 0 0 0 1.5px rgba(236,196,120,.6);
+      color: #ffe6bf; animation: none; }
+    #letter-env .env-label {
+      color: #7a1f2b; text-shadow: none; font-weight: 600;
+      background: linear-gradient(180deg, rgba(255,252,245,.96), rgba(246,238,222,.94));
+      border: 1px solid rgba(207,172,108,.7); box-shadow: 0 4px 12px -4px rgba(0,0,0,.55); }
+    #letter-env.is-ready .env-body { box-shadow: inset 0 0 0 2px rgba(255,255,255,.65), inset 0 0 0 3px rgba(214,182,120,.4), 0 10px 22px -10px rgba(0,0,0,.7), 0 0 30px rgba(255,226,170,.55); }
+    .lv-env {
+      background: linear-gradient(165deg, #fffdf8 0%, #f9f2e4 55%, #eee2ca 100%);
+      border: 1px solid rgba(207,172,108,.85);
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.75), 0 0 36px rgba(255,236,200,.22), inset 0 0 0 6px rgba(255,255,255,.5), inset 0 0 0 7px rgba(214,182,120,.3); }
+    .lv-flap { background: linear-gradient(180deg, #fffefa 0%, #f5ecdb 65%, #e8dabd 100%); }
+    .lv-seal { box-shadow: 0 4px 10px rgba(80,10,20,.42), inset 0 1.5px 2px rgba(255,226,210,.5), inset 0 0 0 2px rgba(236,196,120,.55); }
+    #letter-tip {
+      background: linear-gradient(170deg, #fffdf8 0%, #f8f0e1 60%, #f0e4cc 100%) !important;
+      border: 1px solid rgba(207,172,108,.9) !important;
+      box-shadow: 0 26px 60px -18px rgba(0,0,0,.8), 0 0 0 4px rgba(255,246,228,.10), inset 0 0 0 5px rgba(255,255,255,.55), inset 0 0 0 6px rgba(214,182,120,.32) !important; }
+    #letter-tip .lt-main { color: #7a1f2b !important; text-shadow: none !important; font-weight: 600; }
+    #letter-tip .lt-count { color: #6e5230 !important; }
+    #letter-tip::before { box-shadow: 0 3px 8px rgba(80,10,20,.4), inset 0 0 0 1.5px rgba(236,196,120,.6); }
+    @media (prefers-reduced-motion: reduce) { #letter-env .env-wrap, #letter-env .env-seal::after { animation: none !important; } }
+
+    /* ===== v2.9 手机性能：常驻浮层不再做实时毛玻璃（WebGL 每帧变化，backdrop-filter 每帧重算很贵），改为更实的深色玻璃底 ===== */
+    @media (pointer: coarse), (max-width: 768px) {
+      .nl-glass, .nl-pill, #cinematic-blessing, #decorate-toolbar, #nenox-quick-show-dock, .gift-intro, #letter-tip-bd {
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+      .nl-pill { background: linear-gradient(155deg, rgba(58,68,96,.80) 0%, rgba(16,22,40,.86) 46%, rgba(8,11,23,.92) 100%) !important; }
+      .nl-glass, #nenox-quick-show-dock { background: linear-gradient(150deg, rgba(48,58,86,.84) 0%, rgba(14,20,36,.90) 42%, rgba(7,10,21,.94) 100%) !important; }
+      #decorate-toolbar { background: linear-gradient(150deg, rgba(40,48,72,.9), rgba(9,13,26,.94)) !important; }
+      #letter-tip-bd { background: radial-gradient(circle at 50% 50%, rgba(30,8,16,.5), rgba(3,5,12,.78)) !important; }
+      /* 触控目标 ≥44px：按钮外观不变，用透明热区把可点范围补足 */
+      .tool-btn { position: relative; }
+      .tool-btn::after { content: ""; position: absolute; top: -5px; right: -5px; bottom: -5px; left: -5px; border-radius: inherit; }
+      .nenox-dock-btn { min-height: 44px !important; }
+      #letter-env { min-width: 44px; min-height: 44px; }
+    }
+    html, body { touch-action: manipulation; }
 </style>
-  <meta name="tt-version" content="v2.8.6">
+  <meta name="tt-version" content="v2.9">
 </head>
 <body class="intro-on is-booting">
   <!-- 首屏纯 CSS 星光加载指示器 -->
@@ -6367,7 +6421,8 @@
         var safeDpr = Math.min(Math.max(dpr || 1, 1), 2);
         var TREE_BASE_Y = 0.15, TREE_APEX_Y = 7.65, TREE_HEIGHT = 7.5;
         var TREE_BASE_R = 2.38, TREE_APEX_R = 0.08;
-        var CEREMONY_DUR = 4.2, ASCENT_DUR = 2.45;
+        var ASCENT_DUR = 2.45, BURST_DUR = REDUCED_MOTION ? 1.2 : 0.85, CEREMONY_DUR = ASCENT_DUR + BURST_DUR; // v2.9：收尾爆发 1.75s → 0.85s
+        window.__nlCeremonyTiming = { ascent: ASCENT_DUR, burst: BURST_DUR, total: CEREMONY_DUR };
 
         var directorGroup = new THREE.Group();
         scene.add(directorGroup);
@@ -6542,6 +6597,7 @@
 
         var ceremonyActive = false, ceremonyElapsed = 0, smoothAudioPulse = 0.12;
         function easeOutQ(x) { return 1 - Math.pow(1 - x, 4); }
+        function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
 
         function triggerLightingCeremony() {
           ceremonyActive = true;
@@ -6590,13 +6646,13 @@
               ceremonyPulse = 0.35 + 0.45 * pA;
             } else {
               var pB = (ceremonyElapsed - ASCENT_DUR) / (CEREMONY_DUR - ASCENT_DUR);
-              var decay = Math.pow(1 - pB, 1.8);
-              scanMat.uniforms.uIntensity.value = Math.max(0, 1 - pB * 2.8);
-              spkMat.uniforms.uIntensity.value = Math.max(0, 1 - pB * 2.5);
+              var decay = Math.pow(1 - pB, 2.2), ex = easeOutExpo(pB);
+              scanMat.uniforms.uIntensity.value = Math.max(0, 1 - pB * 4.0);
+              spkMat.uniforms.uIntensity.value = Math.max(0, 1 - pB * 3.2);
               shockMesh.visible = true;
-              shockMat.uniforms.uProgress.value = easeOutQ(pB);
-              shockMat.uniforms.uScale.value = 1.6 + easeOutQ(pB) * 7.8;
-              shockMat.uniforms.uIntensity.value = decay * 0.92;
+              shockMat.uniforms.uProgress.value = ex;
+              shockMat.uniforms.uScale.value = 1.6 + ex * 9.6;
+              shockMat.uniforms.uIntensity.value = Math.min(1, decay * 1.08);
               shockMat.uniforms.uColor.value.copy(_tmpCol);
               ceremonyPulse = decay;
             }
@@ -6607,7 +6663,7 @@
           mwMat.uniforms.uCeremonyBoost.value = ceremonyPulse;
           mwMat.uniforms.uTintColor.value.copy(_tmpCol);
 
-          var anamorphic = ceremonyActive && ceremonyElapsed >= ASCENT_DUR ? Math.pow(1 - (ceremonyElapsed - ASCENT_DUR) / (CEREMONY_DUR - ASCENT_DUR), 1.4) : 0;
+          var anamorphic = ceremonyActive && ceremonyElapsed >= ASCENT_DUR ? Math.pow(1 - (ceremonyElapsed - ASCENT_DUR) / (CEREMONY_DUR - ASCENT_DUR), 2.0) : 0;
           flareMat.uniforms.uTime.value = t;
           flareMat.uniforms.uAnamorphicBoost.value = anamorphic;
           flareMat.uniforms.uIntensity.value = 0.24 + pulse * 0.22 + anamorphic * 0.78;
@@ -6952,7 +7008,7 @@
         })();
         var QCFG = {
           high: { dprCap: 2.0, dprMin: 1.25, shadows: true,  shadowMap: 1024, snowFrac: 1.0,  canopyFrac: 1.0,   glitter: 1400, morphCount: 12000, mwCount: 3600, veilCount: 7200, fairyCount: 640, bulbCount: 1400, skyStarCount: 2200, bokehCount: 100, ffCount: 200, bloomMode: 'full',   densityGain: 0.76 },
-          mid:  { dprCap: 2.0, dprMin: 1.05, shadows: true,  shadowMap: 512,  snowFrac: 0.55, canopyFrac: 0.625, glitter: 850,  morphCount: 8800, mwCount: 2200, veilCount: 4500, fairyCount: 420, bulbCount: 1050, skyStarCount: 1500, bokehCount: 68,  ffCount: 140, bloomMode: 'tight',  densityGain: 0.84 },
+          mid:  { dprCap: 1.75, dprMin: 1.0, shadows: true,  shadowMap: 512,  snowFrac: 0.55, canopyFrac: 0.625, glitter: 850,  morphCount: 8800, mwCount: 2200, veilCount: 4500, fairyCount: 420, bulbCount: 1050, skyStarCount: 1500, bokehCount: 68,  ffCount: 140, bloomMode: 'tight',  densityGain: 0.84 },
           low:  { dprCap: 1.5, dprMin: 0.85, shadows: false, shadowMap: 512,  snowFrac: 0.30, canopyFrac: 0.30,  glitter: 400,  morphCount: 5200, mwCount: 1100, veilCount: 2200, fairyCount: 240, bulbCount: 700,  skyStarCount: 900,  bokehCount: 40,  ffCount: 80,  bloomMode: 'direct', densityGain: 0.94 }
         }[QUALITY];
         window.__NL_QUALITY = QUALITY;
@@ -7059,7 +7115,7 @@
             '  vec3 sharp = c + (4.0 * c - (n + s + e + w)) * (amt * 0.25);',
             '  return clamp(sharp, mn, mx);',
             '}',
-            'void main(){ vec3 base = cas5(tScene, vUv, uTexel, uSharpness); vec3 b1 = texture2D(tBloomTight, vUv).rgb; vec3 b2 = uWideWeight > 0.001 ? texture2D(tBloomWide, vUv).rgb : vec3(0.0); vec3 col = base + (b1 * uTightWeight + b2 * uWideWeight) * uBloomStrength; vec2 uv = vUv * 2.0 - 1.0; float vig = 1.0 - dot(uv * vec2(0.42, 0.34), uv * vec2(0.42, 0.34)); col *= clamp(vig, 0.62, 1.04); col = aces(col * 1.12 * uExposure); col = pow(col, vec3(1.0 / 2.2)); col = clamp((col - 0.032) / 0.968, 0.0, 1.0); float lumC = dot(col, vec3(0.2126, 0.7152, 0.0722)); col = clamp(mix(vec3(lumC), col, 1.12), 0.0, 1.0); col = mix(col, col * col * (3.0 - 2.0 * col), 0.26); float grain = (hash(floor(gl_FragCoord.xy)) - 0.5) * 0.0014; gl_FragColor = vec4(col + grain, 1.0); }'
+            'void main(){ vec3 base = cas5(tScene, vUv, uTexel, uSharpness); vec3 b1 = texture2D(tBloomTight, vUv).rgb; vec3 b2 = uWideWeight > 0.001 ? texture2D(tBloomWide, vUv).rgb : vec3(0.0); vec3 col = base + (b1 * uTightWeight + b2 * uWideWeight) * uBloomStrength; vec2 uv = vUv * 2.0 - 1.0; float vig = 1.0 - dot(uv * vec2(0.42, 0.34), uv * vec2(0.42, 0.34)); col *= clamp(vig * vig, 0.50, 1.03); col = aces(col * 1.12 * uExposure); col = pow(col, vec3(1.0 / 2.2)); col = clamp((col - 0.032) / 0.968, 0.0, 1.0); float lumC = dot(col, vec3(0.2126, 0.7152, 0.0722)); col = clamp(mix(vec3(lumC), col, 1.12), 0.0, 1.0); col = mix(col, col * col * (3.0 - 2.0 * col), 0.26); float lumG = dot(col, vec3(0.2126, 0.7152, 0.0722)); col *= mix(vec3(0.95, 0.975, 1.035), vec3(1.035, 1.0, 0.94), smoothstep(0.18, 0.78, lumG)); col = clamp(col - 0.018 * (1.0 - smoothstep(0.0, 0.35, lumG)), 0.0, 1.0); float grain = (hash(floor(gl_FragCoord.xy)) - 0.5) * 0.0014; gl_FragColor = vec4(col + grain, 1.0); }'
           ].join('\n')
         });
         var sceneExposure = 1;
@@ -7512,17 +7568,25 @@
           });
         });
         var sphGeo = new THREE.SphereGeometry(1, 20, 16), capGeo = new THREE.CylinderGeometry(0.24, 0.28, 0.26, 10);
-        for (var oi = 0; oi < 88; oi++) {
-          var ot = (oi + 0.5) / 88, oy = THREE.MathUtils.lerp(BASE_Y + 0.35, TOP_Y - 0.5, Math.pow(ot, 0.88));
+        // v2.9：彩球按材质合并为 InstancedMesh（176 次 draw call → 6 次），位置/大小/随机序列与原来完全一致
+        var ORN_N = 88, bInstArr = [], bInstIdx = [], capInst = new THREE.InstancedMesh(capGeo, goldMat, ORN_N), _ornTmp = new THREE.Object3D();
+        for (var bmi = 0; bmi < bMtls.length; bmi++) {
+          var bcnt = 0; for (var bk = 0; bk < ORN_N; bk++) if (bk % bMtls.length === bmi) bcnt++;
+          var bim = new THREE.InstancedMesh(sphGeo, bMtls[bmi], bcnt); bim.castShadow = true; bim.frustumCulled = false;
+          bInstArr.push(bim); bInstIdx.push(0);
+        }
+        for (var oi = 0; oi < ORN_N; oi++) {
+          var ot = (oi + 0.5) / ORN_N, oy = THREE.MathUtils.lerp(BASE_Y + 0.35, TOP_Y - 0.5, Math.pow(ot, 0.88));
           var or = profileR(oy) * randRange(0.92, 1.03), oa = oi * 2.39996 + randRange(-0.18, 0.18);
           var br = randRange(0.09, 0.155) * (1 - ot * 0.26);
-          var bg = new THREE.Group();
-          bg.position.set(Math.cos(oa) * or, oy, Math.sin(oa) * or);
-          var spm = new THREE.Mesh(sphGeo, bMtls[oi % bMtls.length]); spm.scale.setScalar(br); spm.castShadow = true;
-          var cap = new THREE.Mesh(capGeo, goldMat); cap.scale.setScalar(br); cap.position.y = br * 0.98;
-          bg.add(spm, cap);
-          treeGroup.add(bg);
+          var bmIdx = oi % bMtls.length;
+          _ornTmp.position.set(Math.cos(oa) * or, oy, Math.sin(oa) * or); _ornTmp.scale.setScalar(br); _ornTmp.updateMatrix();
+          bInstArr[bmIdx].setMatrixAt(bInstIdx[bmIdx]++, _ornTmp.matrix);
+          _ornTmp.position.y = oy + br * 0.98; _ornTmp.updateMatrix();
+          capInst.setMatrixAt(oi, _ornTmp.matrix);
         }
+        bInstArr.forEach(function (m) { m.instanceMatrix.needsUpdate = true; treeGroup.add(m); });
+        capInst.frustumCulled = false; capInst.instanceMatrix.needsUpdate = true; treeGroup.add(capInst);
 
         // 礼盒已统一由下方 createUnifiedGifts 构建（全部支持点击开启）
 
@@ -8440,16 +8504,17 @@
 
         // 细腻光学烟花、地面柔光涟漪、流星、悬浮许愿星灯
         var bursts = [], ripples = [], nextMeteor = 6.5;
-        var MAX_BURSTS = 8, MAX_RIPPLES = 12;
+        var MAX_BURSTS = 8, MAX_RIPPLES = 12, BURST_CNT = QUALITY === 'low' ? 220 : (QUALITY === 'mid' ? 300 : 360);
+        var _rippleGeo = null; // v2.9：地面光环共用一份几何体，少分配
         var _burstCol = new THREE.Color();
         var _burstDefOrigin = new THREE.Vector3(0, 4.5, 0);
 
         function spawnRipple() {
           while (ripples.length >= MAX_RIPPLES) {
             var oldR = ripples.shift();
-            scene.remove(oldR.m); oldR.g.dispose(); oldR.mat.dispose();
+            scene.remove(oldR.m); oldR.mat.dispose();
           }
-          var rg = new THREE.RingGeometry(0.45, 0.58, 64);
+          var rg = _rippleGeo || (_rippleGeo = new THREE.RingGeometry(0.45, 0.58, 64));
           var rm = new THREE.MeshBasicMaterial({
             color: LIGHT_MODES[curMode].pal[0], transparent: true, opacity: 0.65, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
           });
@@ -8458,19 +8523,18 @@
           ripples.push({ m: m, g: rg, mat: rm, age: 0, max: 1.6 });
         }
 
-        function spawnBurst(origin) {
+        function spawnBurst(origin, fast) {
           while (bursts.length >= MAX_BURSTS) {
             var oldB = bursts.shift();
             scene.remove(oldB.pts); oldB.g.dispose(); oldB.mat.dispose();
           }
-          var o = origin || _burstDefOrigin, cnt = 360;
+          var o = origin || _burstDefOrigin, cnt = BURST_CNT, spdMul = fast ? 1.75 : 1.0;
           var pos = new Float32Array(cnt * 3), vel = new Float32Array(cnt * 3), col = new Float32Array(cnt * 3), ph = new Float32Array(cnt);
           var pal = LIGHT_MODES[curMode].pal;
           for (var i = 0; i < cnt; i++) {
-            pos[i * 3] = o.x; pos[i * 3 + 1] = o.y; pos[i * 3 + 2] = o.z;
             var u = Math.random() * 2 - 1, th = Math.random() * 6.28, s = Math.sqrt(1 - u * u);
             var shell = (i % 3 === 0) ? 1.45 : 0.75;
-            var spd = (1.8 + Math.random() * 3.4) * shell;
+            var spd = (1.8 + Math.random() * 3.4) * shell * spdMul;
             vel[i * 3] = s * Math.cos(th) * spd; vel[i * 3 + 1] = u * spd + 1.45; vel[i * 3 + 2] = s * Math.sin(th) * spd;
             _burstCol.setHex(pal[i % pal.length]);
             col[i * 3] = _burstCol.r; col[i * 3 + 1] = _burstCol.g; col[i * 3 + 2] = _burstCol.b;
@@ -8478,18 +8542,20 @@
           }
           var g = new THREE.BufferGeometry();
           g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          g.setAttribute('aVel', new THREE.BufferAttribute(vel, 3));
           g.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
           g.setAttribute('aPh', new THREE.BufferAttribute(ph, 1));
+          // v2.9：位置在 GPU 里按「指数阻尼 + 重力」解析求解，免去每帧 JS 循环与缓冲上传；fast 档 = 更猛的初速 + 更强阻尼（快起慢收）
           var mat = new THREE.ShaderMaterial({
             transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-            uniforms: { uLife: { value: 1 }, uPR: { value: dpr } },
-            vertexShader: 'attribute vec3 aCol; attribute float aPh; uniform float uLife; uniform float uPR; varying vec3 vC; varying float vL; void main(){ vC=aCol; float strobe = uLife < 0.45 ? (0.45 + 0.55 * sin(uLife * 42.0 + aPh)) : 1.0; vL=uLife * strobe; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=clamp((105.0*(0.35+0.65*uLife)/max(-mv.z,1.0))*uPR, 2.0, 20.0); gl_Position=projectionMatrix*mv; }',
+            uniforms: { uLife: { value: 1 }, uPR: { value: dpr }, uAge: { value: 0 }, uK: { value: fast ? 5.4 : 3.08 }, uG: { value: 2.4 }, uO: { value: new THREE.Vector3(o.x, o.y, o.z) } },
+            vertexShader: 'attribute vec3 aVel; attribute vec3 aCol; attribute float aPh; uniform float uLife; uniform float uPR; uniform float uAge; uniform float uK; uniform float uG; uniform vec3 uO; varying vec3 vC; varying float vL; void main(){ vC=aCol; float strobe = uLife < 0.45 ? (0.45 + 0.55 * sin(uLife * 42.0 + aPh)) : 1.0; vL=uLife * strobe; float f=(1.0-exp(-uK*uAge))/uK; vec3 wp=uO+aVel*f; wp.y+=(uG/uK)*(f-uAge); vec4 mv=modelViewMatrix*vec4(wp,1.0); gl_PointSize=clamp((105.0*(0.35+0.65*uLife)/max(-mv.z,1.0))*uPR, 2.0, 20.0); gl_Position=projectionMatrix*mv; }',
             fragmentShader: 'varying vec3 vC; varying float vL; void main(){ vec2 p=gl_PointCoord*2.0-1.0; float d=length(p); if(d>1.0) discard; float g=exp(-d*d*11.0); float ray=exp(-abs(p.x)*16.0)*exp(-abs(p.y)*3.5)*0.45+exp(-abs(p.y)*16.0)*exp(-abs(p.x)*3.5)*0.45; gl_FragColor=vec4(mix(vC,vec3(1.0),g*0.82)*1.65, clamp((g+ray)*vL,0.0,1.0)); }'
           });
           var pts = new THREE.Points(g, mat);
           pts.frustumCulled = false;
           scene.add(pts);
-          bursts.push({ pts: pts, g: g, mat: mat, pos: pos, vel: vel, age: 0, max: 2.1 });
+          bursts.push({ pts: pts, g: g, mat: mat, age: 0, max: fast ? 1.1 : 2.1 });
           spawnRipple();
           setTimeout(spawnRipple, 180);
         }
@@ -8901,8 +8967,9 @@
           introTween = { age: 0, dur: 2.2, from: state.glowIntensity, to: savedGlow };
           showDirector.triggerLightingCeremony();
           try { audioEngine.playChimeSFX(); } catch (e) {}
-          setTimeout(function () { engineAPI.triggerFireworks(); try { audioEngine.playSparkleSFX(); } catch (e) {} }, 1500);
-          setTimeout(function () { cam.tR = PRESETS.hero.r; }, 4200);
+          // v2.9：烟花与冲击波同一刻在顶点爆开（快起慢收），收尾更干脆
+          setTimeout(function () { engineAPI.triggerFireworks(true); try { audioEngine.playSparkleSFX(); } catch (e) {} }, Math.round(((window.__nlCeremonyTiming && window.__nlCeremonyTiming.ascent) || 2.45) * 1000) - 60);
+          setTimeout(function () { cam.tR = PRESETS.hero.r; }, 3400);
         }
         function updateIntro(dt) {
           if (!introTween) return;
@@ -8936,12 +9003,13 @@
             var p = PRESETS[name] || PRESETS.hero;
             cam.tTh = p.th; cam.tPh = p.ph; cam.tR = p.r; cam.tLook.copy(p.t);
           },
-          triggerFireworks: function () {
-            spawnBurst(new THREE.Vector3(0, 4.6, 0));
-            spawnBurst(new THREE.Vector3(0, 7.6, 0));
+          triggerFireworks: function (fast) {
+            fast = !!fast && !REDUCED_MOTION;
+            spawnBurst(new THREE.Vector3(0, 4.6, 0), fast);
+            spawnBurst(new THREE.Vector3(0, 7.6, 0), fast);
             cinemaFX.summonWishMeteor(LIGHT_MODES[curMode].star);
-            setTimeout(function () { spawnBurst(new THREE.Vector3(1.9, 5.6, 1.2)); spawnBurst(new THREE.Vector3(-1.9, 5.9, -1.1)); }, 200);
-            setTimeout(function () { spawnBurst(new THREE.Vector3(0, 6.8, 1.4)); }, 420);
+            setTimeout(function () { spawnBurst(new THREE.Vector3(1.9, 5.6, 1.2), fast); spawnBurst(new THREE.Vector3(-1.9, 5.9, -1.1), fast); }, fast ? 70 : 200);
+            setTimeout(function () { spawnBurst(new THREE.Vector3(0, 6.8, 1.4), fast); }, fast ? 140 : 420);
           },
           addWishLantern: function (text) {
             spawnBurst(new THREE.Vector3(0, 4.6, 0));
@@ -9123,7 +9191,7 @@
           setTimeout(applyInitialShapeIfNeeded, 240);
         }
 
-        var MAX_BACKING_PIXELS = { high: 4200000, mid: 3000000, low: 1800000 }[QUALITY] || 3000000;
+        var MAX_BACKING_PIXELS = { high: 4200000, mid: 1500000, low: 900000 }[QUALITY] || 1500000;
         function computeBaseDpr() {
           var rawDpr = Math.min(window.devicePixelRatio || 1, QCFG.dprCap);
           var cssPx = Math.max(1, window.innerWidth * window.innerHeight);
@@ -9166,10 +9234,13 @@
         }
         var adaptiveCap = 99;
         dpr = Math.min(computeBaseDpr(), adaptiveCap);
-        window.addEventListener('resize', function () {
+        var _resizeT = 0;
+        function onViewportChange() {
           dpr = Math.min(computeBaseDpr(), adaptiveCap);
           applySize();
-        });
+        }
+        window.addEventListener('resize', onViewportChange);
+        window.addEventListener('orientationchange', function () { clearTimeout(_resizeT); _resizeT = setTimeout(onViewportChange, 320); });
         applySize();
 
         // v2.5 四档 EMA 稳帧守护（支持动态 drawRange + Bloom 降档 + DPR 调节 + 平滑恢复）
@@ -9177,10 +9248,12 @@
           { bloom: 'full',   dprDelta: 0.00, canopy: 1.00, veil: 1.00, mw: 1.00, snow: 1.00, glit: 1.00, morphTree: 1.00 },
           { bloom: 'tight',  dprDelta: 0.00, canopy: 0.85, veil: 0.85, mw: 0.80, snow: 0.80, glit: 0.75, morphTree: 0.85 },
           { bloom: 'tight',  dprDelta: 0.25, canopy: 0.65, veil: 0.70, mw: 0.65, snow: 0.62, glit: 0.55, morphTree: 0.70 },
-          { bloom: 'direct', dprDelta: 0.35, canopy: 0.50, veil: 0.52, mw: 0.50, snow: 0.45, glit: 0.40, morphTree: 0.58 }
+          { bloom: 'direct', dprDelta: 0.35, canopy: 0.50, veil: 0.52, mw: 0.50, snow: 0.45, glit: 0.40, morphTree: 0.58 },
+          { bloom: 'direct', dprDelta: 0.60, canopy: 0.38, veil: 0.40, mw: 0.40, snow: 0.32, glit: 0.30, morphTree: 0.45, noShadow: true }
         ];
         var perf = {
           tier: QUALITY === 'low' ? 3 : (QUALITY === 'mid' ? 1 : 0),
+          floorTier: QUALITY === 'low' ? 3 : (QUALITY === 'mid' ? 1 : 0),
           emaMs: 16.67, warm: 0, badSec: 0, goodSec: 0, cooldown: 0, upgrades: 0
         };
         function applyPerfTier(newTier) {
@@ -9195,6 +9268,8 @@
             var sg = snowLayers[i].geometry;
             sg.setDrawRange(0, Math.max(1, Math.floor(sg.attributes.position.count * QCFG.snowFrac * cfg.snow)));
           }
+          var wantShadow = QCFG.shadows && !cfg.noShadow;
+          if (renderer.shadowMap.enabled !== wantShadow) { renderer.shadowMap.enabled = wantShadow; markShadowDirty(); }
           var targetBloom = (QCFG.bloomMode === 'direct') ? 'direct' : cfg.bloom;
           if (activeBloomMode !== targetBloom) {
             activeBloomMode = targetBloom;
@@ -9223,11 +9298,12 @@
           perf.emaMs = perf.emaMs * 0.92 + (rawDt * 1000) * 0.08;
           window.__NL_FPS = Math.round(1000 / Math.max(1, perf.emaMs));
           if (perf.cooldown > 0) { perf.cooldown -= rawDt; return; }
-          var downMs = perf.tier === 0 ? 24.5 : (perf.tier === 1 ? 30.0 : 36.0);
+          // v2.9：持续低于 ~45fps（>22.2ms）约 1.5s 就降一档；稳定接近满帧 6s 再升回（最多回升 3 次，防抖）
+          var downMs = 22.2;
           if (perf.emaMs > downMs && perf.tier < PERF_TIERS.length - 1) {
             perf.badSec += rawDt; perf.goodSec = 0;
-            if (perf.badSec >= 1.6) { perf.badSec = 0; perf.cooldown = 3.0; applyPerfTier(perf.tier + 1); }
-          } else if (perf.emaMs < 14.8 && perf.tier > 0 && perf.upgrades < 2 && !bursts.length) {
+            if (perf.badSec >= 1.5) { perf.badSec = 0; perf.cooldown = 2.5; applyPerfTier(perf.tier + 1); }
+          } else if (perf.emaMs < 17.6 && perf.tier > perf.floorTier && perf.upgrades < 3 && !bursts.length) {
             perf.goodSec += rawDt; perf.badSec = 0;
             if (perf.goodSec >= 6.0) { perf.goodSec = 0; perf.cooldown = 10.0; perf.upgrades++; applyPerfTier(perf.tier - 1); }
           } else {
@@ -9421,17 +9497,12 @@
             var b = bursts[bi]; b.age += dt;
             var lf = 1 - b.age / b.max;
             if (lf <= 0) { scene.remove(b.pts); b.g.dispose(); b.mat.dispose(); bursts.splice(bi, 1); continue; }
-            var dr = Math.pow(0.95, dt * 60);
-            for (var pi = 0; pi < b.pos.length; pi += 3) {
-              b.vel[pi] *= dr; b.vel[pi + 1] = b.vel[pi + 1] * dr - 2.4 * dt; b.vel[pi + 2] *= dr;
-              b.pos[pi] += b.vel[pi] * dt; b.pos[pi + 1] += b.vel[pi + 1] * dt; b.pos[pi + 2] += b.vel[pi + 2] * dt;
-            }
-            b.g.attributes.position.needsUpdate = true; b.mat.uniforms.uLife.value = lf;
+            b.mat.uniforms.uAge.value = b.age; b.mat.uniforms.uLife.value = lf;
           }
 
           for (var ri = ripples.length - 1; ri >= 0; ri--) {
             var rp = ripples[ri]; rp.age += dt; var p = rp.age / rp.max;
-            if (p >= 1) { scene.remove(rp.m); rp.g.dispose(); rp.mat.dispose(); ripples.splice(ri, 1); continue; }
+            if (p >= 1) { scene.remove(rp.m); rp.mat.dispose(); ripples.splice(ri, 1); continue; }
             rp.m.scale.setScalar(1 + p * 10.5); rp.mat.opacity = (1 - p) * (1 - p) * 0.62;
           }
 
